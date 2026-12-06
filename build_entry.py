@@ -114,25 +114,27 @@ def smoke(img, x, y, w, h, alpha=110):
 # ---- scenes: flat cinematic illustrations, one per picture card ----
 def scene_reko(w, h):
     img = Image.new("RGB", (w, h)); d = ImageDraw.Draw(img)
-    vgrad(img, (0, 0, w, h), (58, 32, 54), (214, 122, 54))
-    d.ellipse([w * .72, h * .08, w * .86, h * .32], fill=(255, 214, 150))
-    d.polygon([(0, h * .62), (w * .18, h * .38), (w * .36, h * .62)], fill=(72, 44, 60))
-    d.polygon([(w * .28, h * .62), (w * .52, h * .30), (w * .78, h * .62)], fill=(52, 32, 48))
-    d.polygon([(w * .62, h * .62), (w * .86, h * .42), (w, h * .62)], fill=(66, 40, 56))
-    d.rectangle([0, h * .62, w, h], fill=(94, 66, 44))
+    # brighter dusk sky (fix: lead was near-black at 256px thumbnail)
+    vgrad(img, (0, 0, w, h), (108, 68, 86), (246, 178, 106))
+    d.ellipse([w * .68, h * .02, w * .90, h * .38], fill=(250, 196, 116))
+    d.ellipse([w * .72, h * .08, w * .86, h * .32], fill=(255, 226, 170))
+    d.polygon([(0, h * .62), (w * .18, h * .38), (w * .36, h * .62)], fill=(122, 78, 96))
+    d.polygon([(w * .28, h * .62), (w * .52, h * .30), (w * .78, h * .62)], fill=(96, 60, 84))
+    d.polygon([(w * .62, h * .62), (w * .86, h * .42), (w, h * .62)], fill=(112, 72, 90))
+    d.rectangle([0, h * .62, w, h], fill=(150, 106, 70))
     # mine headframe silhouette
     bx, by = w * .44, h * .62
-    d.line([bx, by, bx + 8, by - h * .34], fill=(30, 20, 26), width=4)
-    d.line([bx + 22, by, bx + 14, by - h * .34], fill=(30, 20, 26), width=4)
-    d.line([bx - 2, by - h * .30, bx + 24, by - h * .30], fill=(30, 20, 26), width=3)
-    d.line([bx + 2, by - h * .16, bx + 22, by - h * .30], fill=(30, 20, 26), width=2)
-    # helicopter + searchlight
-    hx, hy = w * .16, h * .20
-    d.ellipse([hx, hy, hx + 26, hy + 10], fill=(24, 18, 24))
-    d.line([hx + 26, hy + 5, hx + 52, hy + 5], fill=(24, 18, 24), width=2)
-    d.line([hx - 14, hy + 2, hx + 14, hy + 2], fill=(24, 18, 24), width=3)
-    d.polygon([(hx + 6, hy + 10), (hx + 12, hy + 10), (hx + 34, h * .62), (hx + 22, h * .62)],
-              fill=(255, 240, 180, 90))
+    d.line([bx, by, bx + 8, by - h * .34], fill=(44, 30, 38), width=4)
+    d.line([bx + 22, by, bx + 14, by - h * .34], fill=(44, 30, 38), width=4)
+    d.line([bx - 2, by - h * .30, bx + 24, by - h * .30], fill=(44, 30, 38), width=3)
+    d.line([bx + 2, by - h * .16, bx + 22, by - h * .30], fill=(44, 30, 38), width=2)
+    # helicopter + searchlight (larger, brighter beam)
+    hx, hy = w * .15, h * .18
+    d.ellipse([hx, hy, hx + 34, hy + 13], fill=(36, 26, 32))
+    d.line([hx + 34, hy + 6, hx + 66, hy + 6], fill=(36, 26, 32), width=2)
+    d.line([hx - 18, hy + 3, hx + 18, hy + 3], fill=(36, 26, 32), width=3)
+    d.polygon([(hx + 8, hy + 13), (hx + 16, hy + 13), (hx + 44, h * .62), (hx + 28, h * .62)],
+              fill=(255, 244, 190, 150))
     # camp tents
     for tx in (w * .62, w * .72, w * .82):
         d.polygon([(tx, h * .78), (tx + 16, h * .62), (tx + 32, h * .78)], fill=(232, 220, 190))
@@ -444,7 +446,7 @@ BRIEFS = [
     (32, "NIGERIA", "Plateau campaigning halted; thousands displaced."),
     (33, "ATHENS", "Ministry sites also hit in attacks on 30 Nov."),
     (34, "CALIFORNIA", "County voted 3\u20132 to strip Wayne from airport."),
-    (35, "DOHA", "MI6 chief: 2027 will be a world of \u201cunpeace\u201d."),
+    (35, "ZAPORIZHZHIA", "IAEA truce opens repairs after 28th blackout."),
     (36, "DOHA", "Guterres proposes US\u2013Iran ceasefire over Hormuz."),
 ]
 
@@ -493,8 +495,12 @@ LAND = {
 PINS = [(1, 67, 12), (2, 22, 14), (3, 56, 8), (4, 59, 17), (5, 65, 14),
         (6, 80, 15), (7, 44, 19), (8, 28, 11), (9, 57, 13), (10, 61, 16),
         (11, 58, 12), (12, 54, 11), (13, 63, 17)]
-PIN_LABELS = [(3, 56, 8, "KYIV"), (7, 44, 19, "BANJUL"), (6, 80, 15, "FUJIAN"),
-              (8, 28, 11, "WASH. DC"), (2, 22, 14, "TEXAS"), (10, 61, 16, "DOHA")]
+# labels: (n, col, row, text, dx, dy) — dx/dy offset from the pin centre.
+# RIYADH sits below-left of its pin so it cannot collide with the DOHA label.
+PIN_LABELS = [(3, 56, 8, "KYIV", 9, -10), (7, 44, 19, "BANJUL", 9, -10),
+              (6, 80, 15, "FUJIAN", 9, -10), (8, 28, 11, "WASH. DC", 9, -10),
+              (2, 22, 14, "TEXAS", 9, -10), (13, 63, 17, "DOHA", -4, 9),
+              (4, 59, 17, "RIYADH", -30, 9), (5, 65, 14, "FUJAIRAH", 9, -10)]
 
 # ---- layout ----
 def draw_card(img, x, y, w, h, n, scene_fn, bdg, headline, body, tag, why=None):
@@ -541,10 +547,12 @@ def draw_map(img, x, y, w, h):
         f = F_B(8)
         t = str(n)
         d.text((px - d.textlength(t, font=f) / 2, py - 4.5), t, font=f, fill=(255, 255, 255))
-    for n, c, r, lab in PIN_LABELS:
+    for n, c, r, lab, dx, dy in PIN_LABELS:
         px, py = mx + c * cw + cw / 2, my + r * ch + ch / 2
-        lx = min(px + 9, x + w - 46)
-        d.text((lx, py - 10), lab, font=F_B(7), fill=INK2)
+        lx = px + dx
+        if dx > 0:
+            lx = min(lx, x + w - 46)
+        d.text((lx, py + dy), lab, font=F_B(7), fill=INK2)
 
 def draw_also(img, x, y, w, h):
     d = ImageDraw.Draw(img)
