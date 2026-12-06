@@ -427,11 +427,11 @@ CARDS = [
 BRIEFS = [
     (14, "PLATEAU", "30 killed in village attacks; 1,000 houses burnt."),
     (15, "SAN ANTONIO", "ICE victim named, 48, stable; two relatives held."),
-    (16, "WASHINGTON", "Trump names Mike Waltz press secretary from 1 Jan."),
+    (16, "WASHINGTON", "Trump names Mike Waltz press secretary, 1 Jan."),
     (17, "CALIFORNIA", "Forest renamed \u201cJohn Wayne National Forest\u201d."),
     (18, "INDIA", "SpiceJet halts scheduled flights 5\u201310 Dec."),
     (19, "DOHA", "Forum opens: 6,750 delegates from 126 nations."),
-    (20, "LONDON", "Chelsea 3\u20130 Liverpool; Caicedo 17\u2019, Emegha 82\u2019, Estevao 87\u2019."),
+    (20, "LONDON", "Chelsea 3\u20130 Liverpool; Caicedo, Emegha, Estevao."),
     (21, "ABU DHABI", "Hadjar\u2019s maiden F1 pole, 1:23.956, beats Antonelli."),
     (22, "MARKETS", "Bitcoin hits $40,833, lowest since Jan 2024."),
     (23, "OIL", "Brent $91.63/bbl at Friday\u2019s close, down from $102+."),
