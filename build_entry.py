@@ -561,7 +561,7 @@ def draw_also(img, x, y, w, h):
     d.text((x + w - 10 - d.textlength("numbered 14\u201336", font=F_R(8)), y + 7),
            "numbered 14\u201336", font=F_R(8), fill=SLATE)
     col_w = (w - 20 - 10) // 2
-    fnum, fbody = F_B(8), F_R(8)
+    fnum, fbody = F_B(7.5), F_R(7.5)
     for i, (n, place, text) in enumerate(BRIEFS):
         col = i // 12
         row = i % 12
